@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarly Study Hub | 跨學制智慧學習與成績提升平台</title>
+    <meta name="description" content="Scholarly Study Hub 結合費曼學習法、主動回憶記憶卡、HKDSE/IB/GPA 跨學制成績計算機與 4 小時專注計時器，幫助學生全面提升真實考試成績。">
+    <meta name="keywords" content="Scholarly Study Hub, 學習網站, 提升成績, HKDSE 成績計算, IB GPA, 費曼學習法, 主動回憶, 番茄鐘計時器, AI 導師">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    colors: {
+                        surface: {
+                            50: '#ffffff',
+                            100: '#f8fafc',
+                            200: '#f1f5f9',
+                            300: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --brand: #1e3a8a;
+            --brand-hover: #1d4ed8;
+            --brand-soft: rgba(30, 58, 138, 0.10);
+            --brand-border: rgba(30, 58, 138, 0.25);
+            --banner-from: #0f172a;
+            --banner-via: #1e3a8a;
+            --banner-to: #312e81;
+        }
+        [data-theme="emerald"] {
+            --brand: #065f46;
+            --brand-hover: #047857;
+            --brand-soft: rgba(6, 95, 70, 0.10);
+            --brand-border: rgba(6, 95, 70, 0.25);
+            --banner-from: #022c22;
+            --banner-via: #065f46;
+            --banner-to: #115e59;
+        }
+        [data-theme="crimson"] {
+            --brand: #881337;
+            --brand-hover: #be123c;
+            --brand-soft: rgba(136, 19, 55, 0.10);
+            --brand-border: rgba(136, 19, 55, 0.25);
+            --banner-from: #270913;
+            --banner-via: #881337;
+            --banner-to: #7f1d1d;
+        }
+        [data-theme="amber"] {
+            --brand: #92400e;
+            --brand-hover: #b45309;
+            --brand-soft: rgba(146, 64, 14, 0.10);
+            --brand-border: rgba(146, 64, 14, 0.25);
+            --banner-from: #271304;
+            --banner-via: #92400e;
+            --banner-to: #78350f;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-image: radial-gradient(var(--brand-soft) 1.5px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .brand-bg { background-color: var(--brand) !important; color: #ffffff !important; }
+        .brand-bg:hover { background-color: var(--brand-hover) !important; }
+        .brand-text { color: var(--brand); }
+        .dark .brand-text { color: #93c5fd; }
+        [data-theme="emerald"].dark .brand-text { color: #6ee7b7; }
+        [data-theme="crimson"].dark .brand-text { color: #fda4af; }
+        [data-theme="amber"].dark .brand-text { color: #fcd34d; }
+        .brand-soft-bg { background-color: var(--brand-soft); border-color: var(--brand-border); }
+        .brand-banner { background: linear-gradient(135deg, var(--banner-from), var(--banner-via), var(--banner-to)); }
+        .card-flip-anim { animation: cardPop 0.22s ease-out; }
+        @keyframes cardPop {
+            0% { transform: scale(0.97); opacity: 0.75; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .typing-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: currentColor;
+            animation: bounceDot 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes bounceDot {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-4px); opacity: 1; }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-surface-100 text-slate-900 dark:bg-surface-950 dark:text-slate-100 min-h-screen pb-24 md:pb-10 transition-colors duration-300">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-surface-50/95 dark:bg-surface-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl brand-bg flex items-center justify-center shadow-md shrink-0 transition-colors">
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight" data-i18n="appTitle">Scholarly Study Hub</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            <span data-i18n="autoSaved">已自動保存</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[190px] sm:max-w-xs" data-i18n="appSubtitle">實證學習科學 × 跨學制成績提升</p>
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <button onclick="openOnboardingModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold brand-soft-bg brand-text border transition">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    <span id="header-profile-label" data-i18n="profileBtnDefault">學制與目標</span>
+                </button>
+
+                <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language" class="px-2 py-1.5 rounded-xl text-xs font-semibold bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="en">English</option>
+                </select>
+
+                <!-- Theme Color Selector (Syncs across tabs & components) -->
+                <select id="house-select" onchange="changeThemeColor(this.value)" aria-label="Theme Color" class="px-2 py-1.5 rounded-xl text-xs font-semibold bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+                    <option value="navy">📘 深藍</option>
+                    <option value="emerald">📗 翠綠</option>
+                    <option value="crimson">📕 酒紅</option>
+                    <option value="amber">📙 琥珀</option>
+                </select>
+
+                <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 dark:bg-amber-400/20 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"></i>
+                    <span id="study-xp">120 Pts</span>
+                </div>
+
+                <button onclick="toggleSound()" title="Sound" class="p-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="toggleDarkMode()" title="Dark Mode" class="p-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <div class="hidden md:flex max-w-7xl mx-auto px-6 pb-2 gap-2">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold brand-bg shadow-sm transition">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> <span data-i18n="navHome">學習總覽</span>
+            </button>
+            <button onclick="switchTab('tutor')" id="nav-tutor" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
+                <i data-lucide="bot" class="w-4 h-4"></i> <span data-i18n="navTutor">AI 學科導師</span>
+            </button>
+            <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
+                <i data-lucide="layers" class="w-4 h-4"></i> <span data-i18n="navCards">主動回憶記憶卡</span>
+            </button>
+            <button onclick="switchTab('grades')" id="nav-grades" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
+                <i data-lucide="calculator" class="w-4 h-4"></i> <span data-i18n="navGrades">學制成績計算機</span>
+            </button>
+            <button onclick="switchTab('focus')" id="nav-focus" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
+                <i data-lucide="timer" class="w-4 h-4"></i> <span data-i18n="navFocus">深度專注計時</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-2xl shadow-xl text-sm flex items-center gap-2.5">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+            <div class="rounded-2xl p-6 brand-banner text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-300">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-white/90 mb-2">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                        <span id="banner-profile-summary">HKDSE • 高中 • Mathematics / English</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mb-1" data-i18n="welcomeTitle">歡迎回到智慧學習中心</h2>
+                    <p class="text-sm text-white/85" data-i18n="welcomeDesc">運用費曼學習法、主動回憶與科學時間管理，將每一次複習轉化為真實考場上的高分。</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="openOnboardingModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm shadow transition flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        <span data-i18n="customizeBtn">調整年級、學制與目標</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-surface-50 dark:bg-surface-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+                        <span data-i18n="statGradeLabel">目前加權預測等級</span>
+                        <i data-lucide="award" class="w-4 h-4 brand-text"></i>
+                    </div>
+                    <div id="dash-grade" class="text-2xl font-bold brand-text">87.4% (5*)</div>
+                    <div id="dash-system-tag" class="text-xs text-slate-500 mt-1">HKDSE 評分標準</div>
+                </div>
+
+                <div class="bg-surface-50 dark:bg-surface-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+                        <span data-i18n="statCardsLabel">已掌握記憶卡</span>
+                        <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+                    </div>
+                    <div id="dash-mastered" class="text-2xl font-bold text-emerald-700 dark:text-emerald-300">2 / 4</div>
+                    <div class="text-xs text-slate-500 mt-1" data-i18n="statCardsSub">主動回憶強化長期記憶</div>
+                </div>
+
+                <div class="bg-surface-50 dark:bg-surface-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+                        <span data-i18n="statFocusLabel">完成專注時段</span>
+                        <i data-lucide="timer" class="w-4 h-4 brand-text"></i>
+                    </div>
+                    <div id="dash-sessions" class="text-2xl font-bold brand-text">3</div>
+                    <div class="text-xs text-slate-500 mt-1" data-i18n="statFocusSub">最高支援 4 小時深度衝刺</div>
+                </div>
+
+                <div class="bg-surface-50 dark:bg-surface-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+                        <span data-i18n="statTargetLabel">設定目標成績</span>
+                        <i data-lucide="target" class="w-4 h-4 text-purple-600"></i>
+                    </div>
+                    <div id="dash-target-grade" class="text-2xl font-bold text-purple-800 dark:text-purple-300">5** / 90%+</div>
+                    <div id="dash-target-subject" class="text-xs text-slate-500 mt-1 truncate">重點：Mathematics</div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout: Study Checklist & Study Science + Backup -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="check-square" class="w-5 h-5 brand-text"></i>
+                                <span data-i18n="questTitle">今日學習任務清單</span>
+                            </h3>
+                            <span class="text-xs px-2.5 py-1 rounded-full brand-soft-bg brand-text border font-semibold">+15 Pts / 項</span>
+                        </div>
+
+                        <div class="flex gap-2 mb-4">
+                            <input id="new-task-input" type="text" onkeydown="if(event.key==='Enter') addTask()" data-i18n-placeholder="taskPlaceholder" placeholder="輸入新的讀書計畫或練習題目標..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none">
+                            <button onclick="addTask()" class="px-4 py-2.5 rounded-xl brand-bg text-sm font-semibold transition shrink-0" data-i18n="addBtn">新增</button>
+                        </div>
+
+                        <ul id="task-list" class="space-y-2.5"></ul>
+                    </div>
+
+                    <!-- Data Backup & Restore Bar -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>💾 學習進度儲存於本機瀏覽器，支援跨設備備份：</span>
+                        <div class="flex gap-2">
+                            <button onclick="exportData()" class="px-3 py-1.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 font-semibold hover:opacity-80 transition">匯出備份檔</button>
+                            <label class="px-3 py-1.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 font-semibold hover:opacity-80 transition cursor-pointer">
+                                匯入還原
+                                <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="brain" class="w-5 h-5 brand-text"></i>
+                        <span data-i18n="scienceTitle">實證高效提分法則</span>
+                    </h3>
+                    <div class="p-3.5 rounded-xl bg-surface-100 dark:bg-surface-800/80 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-sm brand-text mb-1" data-i18n="sci1Title">1. 費曼技巧 (Feynman Technique)</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="sci1Desc">用最淺白的語言向別人解釋複雜定理；一旦卡住，就代表找到了知識盲點。</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-surface-100 dark:bg-surface-800/80 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-sm brand-text mb-1" data-i18n="sci2Title">2. 主動回憶 (Active Recall)</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="sci2Desc">合上課本自我測驗（使用主動回憶記憶卡），記憶留存率比單純重複劃重點高出 50% 以上。</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-surface-100 dark:bg-surface-800/80 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-sm brand-text mb-1" data-i18n="sci3Title">3. 高權重考試策略 (Exam Triage)</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="sci3Desc">透過成績計算機鎖定佔分最重的考核項目，精準分配衝刺時間以達成目標等級。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: AI STUDY TUTOR (INTELLIGENT + LIVE WEB SEARCH) ==================== -->
+        <section id="tab-tutor" class="tab-section hidden space-y-4">
+            <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <!-- Header & Teaching Mode Selector -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="bot" class="w-5 h-5 brand-text"></i>
+                                <span data-i18n="tutorTitle">AI 智慧學科導師</span>
+                            </h2>
+                            <span id="ai-engine-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/25 font-semibold">
+                                🌐 即時資料檢索 ＋ 多輪記憶推理
+                            </span>
+                        </div>
+                        <p id="tutor-context-hint" class="text-xs text-slate-500 dark:text-slate-400 mt-1">支援維基百科／百科知識即時檢索、公式與數學計算解析、多輪追問，亦可選配 Gemini API 啟用完整大模型推理</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="setTutorMode('feynman')" id="mode-feynman" class="tutor-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold brand-bg" data-i18n="modeFeynman">費曼白話解析</button>
+                        <button onclick="setTutorMode('step')" id="mode-step" class="tutor-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800" data-i18n="modeStep">逐步解題引導</button>
+                        <button onclick="setTutorMode('socratic')" id="mode-socratic" class="tutor-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800" data-i18n="modeSocratic">蘇格拉底提問</button>
+                        <button onclick="toggleApiKeyPanel()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800 hover:opacity-80 flex items-center gap-1" title="進階 AI 設定">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span>AI 引擎設定</span>
+                        </button>
+                        <button onclick="clearTutorChat()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 transition" title="清空對話紀錄">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional Gemini API Key Drawer (Collapsible) -->
+                <div id="api-key-panel" class="hidden p-4 rounded-2xl bg-surface-100 dark:bg-surface-800/90 border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 brand-text"></i> 進階大模型設定（選填，免填亦可直接使用即時資料檢索與智慧推理）
+                        </span>
+                        <button onclick="toggleApiKeyPanel()" class="text-slate-400 hover:text-slate-600">✕</button>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400">若你有免費的 Google Gemini API Key，貼上後 AI 老師將結合<strong>即時網路搜尋資料 ＋ Gemini 深度大腦</strong>回答任意開放性難題（金鑰僅儲存在你的瀏覽器本機）。</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="gemini-api-key-input" type="password" placeholder="貼上 AIzaSy... 開頭的 Gemini API Key（留空則使用內建即時百科檢索引擎）" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs">
+                        <button onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl brand-bg font-bold shrink-0">儲存設定</button>
+                    </div>
+                </div>
+
+                <!-- Search & Capability Toggles -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700">
+                        <input id="web-search-toggle" type="checkbox" checked onchange="toggleWebSearch(this.checked)" class="rounded accent-blue-700">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 brand-text"></i>
+                        <span class="font-semibold">啟用即時網路百科與文獻檢索（Wikipedia / 定義庫）</span>
+                    </label>
+                    <span id="tutor-memory-status" class="text-slate-400">對話記憶：已啟用上下文連續追問</span>
+                </div>
+
+                <!-- Chat History -->
+                <div id="chat-messages" class="h-96 overflow-y-auto py-3 space-y-3.5 pr-1"></div>
+
+                <!-- Dynamic Quick Prompts -->
+                <div class="flex flex-wrap gap-1.5 pb-1">
+                    <button onclick="askQuickPrompt('請幫我搜尋並整理「光合作用（Photosynthesis）」的完整化學方程式、光反應與暗反應重點。')" class="text-xs px-3 py-1.5 rounded-full bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 hover:opacity-80 transition">🔍 搜尋「光合作用」完整重點</button>
+                    <button onclick="askQuickPrompt('請幫我查詢「牛頓三大運動定律」的定義與生活應用例子，並幫我出一題測驗。')" class="text-xs px-3 py-1.5 rounded-full bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 hover:opacity-80 transition">🔍 查詢「牛頓運動定律」＋出題</button>
+                    <button onclick="askQuickPrompt('解方程並計算：3x^2 - 12x + 9 = 0，以及 (25 * 48) / 12')" class="text-xs px-3 py-1.5 rounded-full bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 hover:opacity-80 transition">🧮 智慧數學計算與方程求解</button>
+                    <button onclick="askQuickPrompt('距離考試還有 2 週，請根據我的學制與主修科目規劃一份每日高效率複習時間表。')" class="text-xs px-3 py-1.5 rounded-full bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 hover:opacity-80 transition">📅 個人化考前兩週衝刺計畫</button>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="flex gap-2">
+                    <input id="tutor-input" type="text" onkeydown="if(event.key==='Enter') sendTutorMessage()" placeholder="輸入想搜尋的專有名詞（如：量子力學、通貨膨脹、DNA複製）、數學算式，或直接追問..." class="flex-1 px-4 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none">
+                    <button onclick="sendTutorMessage()" id="send-tutor-btn" class="px-5 py-2.5 rounded-xl brand-bg text-sm font-semibold transition flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4"></i> <span data-i18n="sendBtn">檢索並解答</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: FLASHCARDS & QUIZ ==================== -->
+        <section id="tab-flashcards" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Interactive Flashcard Viewer -->
+                <div class="lg:col-span-2 bg-surface-50 dark:bg-surface-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="card-counter" class="text-xs font-bold px-3 py-1 rounded-full brand-soft-bg brand-text border">Card 1 / 4</span>
+                        <div class="flex items-center gap-2">
+                            <select id="fc-filter-select" onchange="filterFlashcards(this.value)" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700">
+                                <option value="ALL">全部科目</option>
+                            </select>
+                            <span id="card-subject-tag" class="text-xs font-semibold text-slate-500">Mathematics</span>
+                        </div>
+                    </div>
+
+                    <div id="flashcard-box" onclick="flipCard()" class="cursor-pointer min-h-[230px] rounded-2xl p-6 bg-surface-100 dark:bg-surface-800/90 border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-center transition hover:border-slate-400">
+                        <div id="card-side-label" class="text-[11px] uppercase tracking-widest text-slate-400 mb-2">QUESTION (點擊或按空白鍵翻看答案)</div>
+                        <div id="card-content" class="text-lg sm:text-xl font-bold leading-relaxed"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-5">
+                        <div class="flex gap-2">
+                            <button onclick="prevCard()" class="px-3.5 py-2 rounded-xl bg-surface-200 dark:bg-surface-800 text-sm font-semibold hover:opacity-80 transition">← 上一題</button>
+                            <button onclick="nextCard()" class="px-3.5 py-2 rounded-xl bg-surface-200 dark:bg-surface-800 text-sm font-semibold hover:opacity-80 transition">下一題 →</button>
+                        </div>
+                        <button onclick="toggleMasteredCard()" id="master-card-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> <span id="master-btn-text">標記為已掌握 (+20 Pts)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add New Flashcard & Quick Quiz -->
+                <div class="space-y-4">
+                    <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <h3 class="font-bold text-base flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4 brand-text"></i> 新增自訂記憶卡
+                        </h3>
+                        <input id="fc-subject" type="text" placeholder="科目（例如：Physics / English）" class="w-full px-3 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs">
+                        <input id="fc-q" type="text" placeholder="正面：問題或單字" class="w-full px-3 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs">
+                        <textarea id="fc-a" rows="2" placeholder="背面：解答或核心公式" class="w-full px-3 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs"></textarea>
+                        <button onclick="addFlashcard()" class="w-full py-2.5 rounded-xl brand-bg text-xs font-bold transition">加入牌組</button>
+                    </div>
+
+                    <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-base flex items-center gap-2">
+                                <i data-lucide="help-circle" class="w-4 h-4 brand-text"></i> 隨機隨堂測驗
+                            </h3>
+                            <button onclick="generateQuiz()" class="text-xs font-semibold brand-text underline">換一題</button>
+                        </div>
+                        <p id="quiz-question" class="text-xs font-semibold text-slate-700 dark:text-slate-200"></p>
+                        <div id="quiz-options" class="space-y-1.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: GRADE CALCULATOR ==================== -->
+        <section id="tab-grades" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Single Subject Weighted Grade & Final Exam Target -->
+                <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-5 h-5 brand-text"></i> 單科加權與期末反推計算機
+                        </h3>
+                        <button onclick="addGradeRow()" class="text-xs px-3 py-1.5 rounded-xl brand-soft-bg brand-text border font-semibold">+ 新增考核項</button>
+                    </div>
+
+                    <div id="grade-rows" class="space-y-2"></div>
+
+                    <div class="p-4 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-slate-500">目前加權總平均</div>
+                            <div id="weighted-result" class="text-2xl font-bold brand-text">87.4% (5*)</div>
+                        </div>
+                        <div class="text-right">
+                            <label class="text-xs text-slate-500 block">目標總分 (%)</label>
+                            <input id="target-final-score" type="number" value="90" min="0" max="100" oninput="calculateWeightedGrade()" class="w-20 mt-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-sm font-bold text-right">
+                        </div>
+                    </div>
+                    <p id="final-needed-msg" class="text-xs text-slate-600 dark:text-slate-300"></p>
+                </div>
+
+                <!-- Multi-Subject GPA / DSE Overview -->
+                <div class="bg-surface-50 dark:bg-surface-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 brand-text"></i> 全科成績與 4.0 GPA 換算表
+                        </h3>
+                        <button onclick="addCourseRow()" class="text-xs px-3 py-1.5 rounded-xl brand-soft-bg brand-text border font-semibold">+ 新增科目</button>
+                    </div>
+
+                    <div id="course-rows" class="space-y-2"></div>
+
+                    <div class="p-4 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <span class="text-sm font-semibold">學期加權平均 GPA (4.0 制)</span>
+                        <span id="gpa-result" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">3.85</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: FOCUS TIMER ==================== -->
+        <section id="tab-focus" class="tab-section hidden">
+            <div class="max-w-xl mx-auto bg-surface-50 dark:bg-surface-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="timer" class="w-5 h-5 brand-text"></i> 深度專注計時器 (1–240 分鐘)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">完成每個專注時段自動獲得 +30 Pts 學習積分</p>
+                </div>
+
+                <!-- Preset Buttons -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="setTimerMinutes(25)" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800 hover:opacity-80">25 分鐘 (番茄鐘)</button>
+                    <button onclick="setTimerMinutes(50)" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800 hover:opacity-80">50 分鐘 (深度學習)</button>
+                    <button onclick="setTimerMinutes(90)" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800 hover:opacity-80">90 分鐘 (模擬考)</button>
+                    <button onclick="setTimerMinutes(180)" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-200 dark:bg-surface-800 hover:opacity-80">180 分鐘 (長時衝刺)</button>
+                </div>
+
+                <!-- Big Clock Display & Progress Bar -->
+                <div class="space-y-3">
+                    <div id="timer-display" class="text-6xl sm:text-7xl font-extrabold tracking-tight brand-text py-2 font-mono">25:00</div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-200 dark:bg-surface-800 overflow-hidden">
+                        <div id="timer-progress-bar" class="h-full brand-bg transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Custom Minutes Input -->
+                <div class="flex items-center justify-center gap-2">
+                    <input id="custom-minutes-input" type="number" min="1" max="240" value="25" class="w-24 px-3 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-sm text-center font-bold">
+                    <button onclick="applyCustomTimer()" class="px-4 py-2 rounded-xl bg-surface-200 dark:bg-surface-800 text-xs font-bold">設定分鐘</button>
+                </div>
+
+                <!-- Start / Pause / Reset -->
+                <div class="flex justify-center gap-3 pt-2">
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="px-8 py-3 rounded-2xl brand-bg font-bold text-sm shadow-md transition flex items-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4"></i> <span id="timer-btn-text">開始專注</span>
+                    </button>
+                    <button onclick="resetTimer()" class="px-5 py-3 rounded-2xl bg-surface-200 dark:bg-surface-800 font-bold text-sm hover:opacity-80 transition">重設</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-50/95 dark:bg-surface-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around py-2">
+        <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn flex flex-col items-center text-[11px] font-bold brand-text">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>總覽
+        </button>
+        <button onclick="switchTab('tutor')" id="m-nav-tutor" class="m-nav-btn flex flex-col items-center text-[11px] font-medium text-slate-500">
+            <i data-lucide="bot" class="w-5 h-5 mb-0.5"></i>AI導師
+        </button>
+        <button onclick="switchTab('flashcards')" id="m-nav-flashcards" class="m-nav-btn flex flex-col items-center text-[11px] font-medium text-slate-500">
+            <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i>記憶卡
+        </button>
+        <button onclick="switchTab('grades')" id="m-nav-grades" class="m-nav-btn flex flex-col items-center text-[11px] font-medium text-slate-500">
+            <i data-lucide="calculator" class="w-5 h-5 mb-0.5"></i>成績
+        </button>
+        <button onclick="switchTab('focus')" id="m-nav-focus" class="m-nav-btn flex flex-col items-center text-[11px] font-medium text-slate-500">
+            <i data-lucide="timer" class="w-5 h-5 mb-0.5"></i>計時
+        </button>
+    </nav>
+
+    <!-- Study Profile Modal -->
+    <div id="onboarding-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface-50 dark:bg-surface-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">個人化學習學制與目標設定</h3>
+                <button onclick="closeOnboardingModal()" class="p-1.5 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">所在學制</label>
+                    <select id="prof-system" class="w-full px-3 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700">
+                        <option value="HKDSE">HKDSE (香港中學文憑試)</option>
+                        <option value="IB">IB Diploma (國際文憑 1-7 分制)</option>
+                        <option value="US-GPA">美國中學 / 大學 (4.0 GPA 制)</option>
+                        <option value="UK-ALevel">英國 A-Level / IGCSE</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">目前年級</label>
+                    <input id="prof-grade" type="text" value="高中 / F.5" class="w-full px-3 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">重點主修科目</label>
+                    <input id="prof-subjects" type="text" value="Mathematics / English" class="w-full px-3 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">目標成績等級</label>
+                    <input id="prof-target" type="text" value="5** / 90%+" class="w-full px-3 py-2.5 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700">
+                </div>
+            </div>
+            <button onclick="saveProfile()" class="w-full py-3 rounded-xl brand-bg font-bold text-sm shadow transition">儲存設定並同步更新</button>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_STATE = {
+            xp: 120,
+            themeColor: 'navy',
+            darkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+            soundEnabled: true,
+            lang: 'zh-TW',
+            tutorMode: 'feynman',
+            webSearchEnabled: true,
+            geminiApiKey: '',
+            sessionsCompleted: 3,
+            profile: {
+                system: 'HKDSE',
+                grade: '高中 / F.5',
+                subjects: 'Mathematics / English',
+                target: '5** / 90%+'
+            },
+            tasks: [
+                { id: 1, text: '完成一份歷屆數學 Past Paper 並訂正錯題', done: true },
+                { id: 2, text: '複習 10 張主動回憶記憶卡（重點公式與單字）', done: false },
+                { id: 3, text: '進行 50 分鐘無手機干擾深度專注學習', done: false }
+            ],
+            flashcards: [
+                { id: 1, subject: 'Mathematics', q: '二次方程 ax² + bx + c = 0 的判別式（Discriminant）公式是什麼？', a: 'Δ = b² - 4ac。當 Δ > 0 有兩個相異實根；Δ = 0 有重根；Δ < 0 無實根。', mastered: true },
+                { id: 2, subject: 'Physics', q: '牛頓第二運動定律（Newton’s Second Law）的公式與物理意義？', a: 'F = ma（淨外力 = 質量 × 加速度），物體加速度與淨外力成正比，與質量成反比。', mastered: true },
+                { id: 3, subject: 'English', q: '寫作中 "Mitigate" 的中文意思與同義替換詞？', a: '意思：緩和、減輕（嚴重程度）。同義詞：alleviate, reduce, ease。', mastered: false },
+                { id: 4, subject: 'Economics', q: '什麼是機會成本（Opportunity Cost）？', a: '在做出選擇時，所放棄的眾多替代選項中「價值最高」的那一項。', mastered: false }
+            ],
+            gradeItems: [
+                { id: 1, name: '平時測驗 Quizzes', score: 88, weight: 20 },
+                { id: 2, name: '期中考試 Midterm', score: 85, weight: 30 },
+                { id: 3, name: '專題報告 Project', score: 91, weight: 20 },
+                { id: 4, name: '期末考試 Final (預估)', score: 87, weight: 30 }
+            ],
+            courses: [
+                { id: 1, name: 'Mathematics', pct: 91, credits: 4 },
+                { id: 2, name: 'English Language', pct: 86, credits: 4 },
+                { id: 3, name: 'Physics', pct: 89, credits: 3 }
+            ]
+        };
+
+        let state = JSON.parse(localStorage.getItem('scholarly_hub_state')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let activeTabId = 'dashboard';
+        let activeSubjectFilter = 'ALL';
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+        let totalTimerSeconds = 25 * 60;
+        let timerSeconds = 25 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Multi-turn AI conversation memory
+        let tutorConversation = [];
+        let lastSearchTopic = '';
+
+        function saveState() {
+            localStorage.setItem('scholarly_hub_state', JSON.stringify(state));
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+        }
+
+        function playBeep(freq = 660, duration = 0.12) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.frequency.value = freq;
+                gain.gain.value = 0.08;
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        // ==================== THEME COLOR & DARK MODE SYNC ====================
+        function applyThemeColor(color) {
+            state.themeColor = color || 'navy';
+            document.documentElement.setAttribute('data-theme', state.themeColor);
+            const sel = document.getElementById('house-select');
+            if (sel) sel.value = state.themeColor;
+        }
+
+        function changeThemeColor(color) {
+            applyThemeColor(color);
+            saveState();
+            playBeep(740, 0.08);
+            const names = { navy: '深藍', emerald: '翠綠', crimson: '酒紅', amber: '琥珀' };
+            showToast(`已同步切換為「${names[color] || color}」主題配色`);
+        }
+
+        function applyDarkMode() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+                lucide.createIcons();
+            }
+        }
+
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            applyDarkMode();
+            saveState();
+            playBeep(600, 0.08);
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+                lucide.createIcons();
+            }
+            saveState();
+            showToast(state.soundEnabled ? '已開啟音效提示' : '已靜音');
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'scholarly_hub_state' && e.newValue) {
+                state = JSON.parse(e.newValue);
+                applyThemeColor(state.themeColor);
+                applyDarkMode();
+                updateUI();
+                renderTasks();
+                renderFlashcard();
+                renderGradeRows();
+                renderCourseRows();
+            }
+        });
+
+        // ==================== NAVIGATION ====================
+        function switchTab(tabId) {
+            activeTabId = tabId;
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('brand-bg', 'shadow-sm');
+                btn.classList.add('text-slate-700', 'dark:text-slate-200');
+            });
+            const activeDesktop = document.getElementById('nav-' + tabId);
+            if (activeDesktop) {
+                activeDesktop.classList.add('brand-bg', 'shadow-sm');
+                activeDesktop.classList.remove('text-slate-700', 'dark:text-slate-200');
+            }
+
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('brand-text', 'font-bold');
+                btn.classList.add('text-slate-500', 'font-medium');
+            });
+            const activeMobile = document.getElementById('m-nav-' + tabId);
+            if (activeMobile) {
+                activeMobile.classList.add('brand-text', 'font-bold');
+                activeMobile.classList.remove('text-slate-500', 'font-medium');
+            }
+            playBeep(520, 0.06);
+        }
+
+        // ==================== LANGUAGE ====================
+        const I18N = {
+            'zh-TW': {
+                appTitle: 'Scholarly Study Hub',
+                autoSaved: '已自動保存',
+                appSubtitle: '實證學習科學 × 跨學制成績提升',
+                profileBtnDefault: '學制與目標',
+                navHome: '學習總覽',
+                navTutor: 'AI 學科導師',
+                navCards: '主動回憶記憶卡',
+                navGrades: '學制成績計算機',
+                navFocus: '深度專注計時',
+                welcomeTitle: '歡迎回到智慧學習中心',
+                welcomeDesc: '運用費曼學習法、主動回憶與科學時間管理，將每一次複習轉化為真實考場上的高分。',
+                customizeBtn: '調整年級、學制與目標',
+                questTitle: '今日學習任務清單',
+                addBtn: '新增',
+                tutorTitle: 'AI 智慧學科導師',
+                sendBtn: '檢索並解答'
+            },
+            'zh-CN': {
+                appTitle: 'Scholarly Study Hub',
+                autoSaved: '已自动保存',
+                appSubtitle: '实证学习科学 × 跨学制成绩提升',
+                profileBtnDefault: '学制与目标',
+                navHome: '学习总览',
+                navTutor: 'AI 学科导师',
+                navCards: '主动回忆记忆卡',
+                navGrades: '学制成绩计算器',
+                navFocus: '深度专注计时',
+                welcomeTitle: '欢迎回到智慧学习中心',
+                welcomeDesc: '运用费曼学习法、主动回忆与科学时间管理，将每一次复习转化为真实考场上的高分。',
+                customizeBtn: '调整年级、学制与目标',
+                questTitle: '今日学习任务清单',
+                addBtn: '新增',
+                tutorTitle: 'AI 智慧学科导师',
+                sendBtn: '检索并解答'
+            },
+            'en': {
+                appTitle: 'Scholarly Study Hub',
+                autoSaved: 'Auto-Saved',
+                appSubtitle: 'Evidence-Based Study Science × Grade Booster',
+                profileBtnDefault: 'Curriculum & Goal',
+                navHome: 'Dashboard',
+                navTutor: 'AI Study Tutor',
+                navCards: 'Active Recall Cards',
+                navGrades: 'Grade Calculator',
+                navFocus: 'Focus Timer',
+                welcomeTitle: 'Welcome Back to Scholarly Study Hub',
+                welcomeDesc: 'Combine the Feynman Technique, active recall, and deep focus sessions to boost your real exam performance.',
+                customizeBtn: 'Edit Grade & Target',
+                questTitle: 'Daily Study Tasks',
+                addBtn: 'Add',
+                tutorTitle: 'AI Research & Study Tutor',
+                sendBtn: 'Search & Ask'
+            }
+        };
+
+        function changeLanguage(lang) {
+            state.lang = lang;
+            const dict = I18N[lang] || I18N['zh-TW'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            saveState();
+        }
+
+        // ==================== PROFILE MODAL ====================
+        function openOnboardingModal() {
+            document.getElementById('prof-system').value = state.profile.system;
+            document.getElementById('prof-grade').value = state.profile.grade;
+            document.getElementById('prof-subjects').value = state.profile.subjects;
+            document.getElementById('prof-target').value = state.profile.target;
+            document.getElementById('onboarding-modal').classList.remove('hidden');
+        }
+
+        function closeOnboardingModal() {
+            document.getElementById('onboarding-modal').classList.add('hidden');
+        }
+
+        function saveProfile() {
+            state.profile = {
+                system: document.getElementById('prof-system').value,
+                grade: document.getElementById('prof-grade').value.trim() || '高中',
+                subjects: document.getElementById('prof-subjects').value.trim() || 'General',
+                target: document.getElementById('prof-target').value.trim() || '90%+'
+            };
+            saveState();
+            updateUI();
+            closeOnboardingModal();
+            showToast('已更新你的個人化學制與成績目標！');
+        }
+
+        // ==================== BACKUP & RESTORE ====================
+        function exportData() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `scholarly-study-hub-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('已匯出學習進度備份檔！');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.tasks)) {
+                        state = { ...DEFAULT_STATE, ...parsed };
+                        saveState();
+                        applyThemeColor(state.themeColor);
+                        applyDarkMode();
+                        changeLanguage(state.lang);
+                        updateUI();
+                        renderTasks();
+                        updateSubjectFilterOptions();
+                        renderFlashcard();
+                        generateQuiz();
+                        renderGradeRows();
+                        renderCourseRows();
+                        showToast('已成功還原所有學習紀錄！');
+                    } else {
+                        showToast('備份檔格式不正確');
+                    }
+                } catch (err) {
+                    showToast('讀取備份檔失敗');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== TASKS ====================
+        function addXP(points) {
+            state.xp += points;
+            document.getElementById('study-xp').textContent = `${state.xp} Pts`;
+            saveState();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            list.innerHTML = state.tasks.map(t => `
+                <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-surface-100 dark:bg-surface-800/80 border border-slate-200 dark:border-slate-700">
+                    <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4 h-4 rounded accent-blue-700">
+                        <span class="text-sm ${t.done ? 'line-through text-slate-400' : ''}">${escapeHtml(t.text)}</span>
+                    </label>
+                    <button onclick="deleteTask(${t.id})" class="text-slate-400 hover:text-rose-500 p-1">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </li>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addTask() {
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+            state.tasks.unshift({ id: Date.now(), text, done: false });
+            input.value = '';
+            saveState();
+            renderTasks();
+            playBeep(660, 0.08);
+        }
+
+        function toggleTask(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.done = !task.done;
+            if (task.done) {
+                addXP(15);
+                showToast('完成學習任務！+15 Pts');
+                playBeep(880, 0.12);
+            }
+            saveState();
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            renderTasks();
+        }
+
+        // ==================== INTELLIGENT AI STUDY TUTOR WITH LIVE SEARCH ====================
+        function setTutorMode(mode) {
+            state.tutorMode = mode;
+            document.querySelectorAll('.tutor-mode-btn').forEach(btn => {
+                btn.classList.remove('brand-bg');
+                btn.classList.add('bg-surface-200', 'dark:bg-surface-800');
+            });
+            const activeBtn = document.getElementById('mode-' + mode);
+            if (activeBtn) {
+                activeBtn.classList.add('brand-bg');
+                activeBtn.classList.remove('bg-surface-200', 'dark:bg-surface-800');
+            }
+            saveState();
+        }
+
+        function toggleWebSearch(enabled) {
+            state.webSearchEnabled = enabled;
+            saveState();
+            showToast(enabled ? '已開啟即時百科與資料檢索' : '已切換為純推理模式');
+        }
+
+        function toggleApiKeyPanel() {
+            const panel = document.getElementById('api-key-panel');
+            panel.classList.toggle('hidden');
+            const input = document.getElementById('gemini-api-key-input');
+            if (input) input.value = state.geminiApiKey || '';
+        }
+
+        function saveGeminiKey() {
+            const val = document.getElementById('gemini-api-key-input').value.trim();
+            state.geminiApiKey = val;
+            saveState();
+            updateAiEngineBadge();
+            toggleApiKeyPanel();
+            showToast(val ? '已儲存 Gemini API Key，啟用完整大模型深度對話！' : '已清除 API Key，切換回內建即時檢索引擎');
+        }
+
+        function updateAiEngineBadge() {
+            const badge = document.getElementById('ai-engine-badge');
+            if (!badge) return;
+            if (state.geminiApiKey) {
+                badge.textContent = '✨ Gemini 大模型 ＋ 即時資料檢索 已連線';
+            } else {
+                badge.textContent = '🌐 即時百科檢索 ＋ 智慧公式推理引擎';
+            }
+        }
+
+        function clearTutorChat() {
+            tutorConversation = [];
+            lastSearchTopic = '';
+            const box = document.getElementById('chat-messages');
+            box.innerHTML = '';
+            appendRichAiMessage({
+                text: `對話記憶已重設！你可以直接輸入任何專有名詞（系統會自動為你線上搜尋權威百科資料並整理重點）、輸入數學算式／二次方程求解，或直接針對上一題繼續追問。`,
+                sources: [],
+                canSaveCard: false
+            });
+        }
+
+        function appendUserBubble(text) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'flex justify-end';
+            div.innerHTML = `
+                <div class="max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-line brand-bg shadow-sm">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendTypingIndicator() {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.id = 'ai-typing-indicator';
+            div.className = 'flex justify-start';
+            div.innerHTML = `
+                <div class="px-4 py-3 rounded-2xl text-xs bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-slate-500">
+                    <span class="flex gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></span>
+                    <span>正在檢索學術資料庫並組織解析...</span>
+                </div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('ai-typing-indicator');
+            if (el) el.remove();
+        }
+
+        function appendRichAiMessage({ text, sources = [], topicTitle = '', summaryForCard = '', canSaveCard = true, followUps = [] }) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'flex justify-start';
+
+            const sourcesHtml = sources.length > 0 ? `
+                <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700 space-y-1">
+                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <i data-lucide="globe" class="w-3 h-3"></i> 檢索參考來源：
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${sources.map(s => `
+                            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 brand-text hover:underline">
+                                <span>${escapeHtml(s.title)}</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            const cardBtnId = 'save-card-btn-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            const saveCardHtml = (canSaveCard && topicTitle && summaryForCard) ? `
+                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                    <button id="${cardBtnId}" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg brand-soft-bg brand-text border hover:opacity-80 transition">
+                        <i data-lucide="plus-circle" class="w-3 h-3"></i> 一鍵製成主動回憶記憶卡
+                    </button>
+                </div>
+            ` : '';
+
+            const followUpsHtml = followUps.length > 0 ? `
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    ${followUps.map(fq => `
+                        <button onclick="askQuickPrompt('${escapeHtml(fq).replace(/'/g, "\\'")}')" class="text-[11px] px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:opacity-80 transition">
+                            ↳ ${escapeHtml(fq)}
+                        </button>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            div.innerHTML = `
+                <div class="max-w-[90%] px-4 py-3.5 rounded-2xl text-sm leading-relaxed bg-surface-100 dark:bg-surface-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="whitespace-pre-line">${escapeHtml(text)}</div>
+                    ${sourcesHtml}
+                    ${saveCardHtml}
+                    ${followUpsHtml}
+                </div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            lucide.createIcons();
+
+            if (canSaveCard && topicTitle && summaryForCard) {
+                const btn = document.getElementById(cardBtnId);
+                if (btn) {
+                    btn.onclick = () => {
+                        state.flashcards.push({
+                            id: Date.now(),
+                            subject: state.profile.subjects.split('/')[0].trim() || 'AI 筆記',
+                            q: `【核心概念】什麼是「${topicTitle}」？`,
+                            a: summaryForCard.slice(0, 260),
+                            mastered: false
+                        });
+                        saveState();
+                        updateSubjectFilterOptions();
+                        renderFlashcard();
+                        generateQuiz();
+                        btn.textContent = '✓ 已加入記憶卡牌組';
+                        btn.disabled = true;
+                        showToast(`已將「${topicTitle}」加入記憶卡！`);
+                    };
+                }
+            }
+        }
+
+        function askQuickPrompt(promptText) {
+            document.getElementById('tutor-input').value = promptText;
+            sendTutorMessage();
+        }
+
+        // Extract clean search keywords from natural Chinese/English user questions
+        function extractSearchKeywords(query) {
+            const quoteMatch = query.match(/[「『"]([^」』"]+)[」』"]/);
+            if (quoteMatch && quoteMatch[1]) {
+                return quoteMatch[1].trim();
+            }
+
+            let cleaned = query
+                .replace(/請幫我|幫我|搜尋|搜索|查詢|查一下|解釋|說明|介紹|什麼是|甚麼是|請問|用費曼學習法|的完整|的定義|與生活應用例子|並幫我出一題測驗|相關資料|核心概念|[？?！!。，「」『』（）()]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            return cleaned || query.trim();
+        }
+
+        // Fetch live knowledge from Wikipedia REST & Search APIs (Supports CORS, Zh & En)
+        async function searchAcademicKnowledge(rawQuery) {
+            const keyword = extractSearchKeywords(rawQuery);
+            if (!keyword || keyword.length < 2) return [];
+
+            const results = [];
+            const langsToTry = state.lang === 'en' ? ['en', 'zh'] : ['zh', 'en'];
+
+            for (const wikiLang of langsToTry) {
+                try {
+                    const searchUrl = `https://${wikiLang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(keyword)}&format=json&origin=*&srlimit=2`;
+                    const searchRes = await fetch(searchUrl);
+                    if (!searchRes.ok) continue;
+                    const searchData = await searchRes.json();
+                    const hits = (searchData.query && searchData.query.search) || [];
+
+                    for (const hit of hits.slice(0, 2)) {
+                        const title = hit.title;
+                        const summaryUrl = `https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+                        const sumRes = await fetch(summaryUrl);
+                        if (sumRes.ok) {
+                            const sumData = await sumRes.json();
+                            if (sumData.extract && !results.some(r => r.title === sumData.title)) {
+                                results.push({
+                                    title: sumData.title,
+                                    extract: sumData.extract,
+                                    url: (sumData.content_urls && sumData.content_urls.desktop && sumData.content_urls.desktop.page) ||
+                                         `https://${wikiLang}.wikipedia.org/wiki/${encodeURIComponent(title)}`
+                                });
+                            }
+                        }
+                    }
+                    if (results.length >= 2) break;
+                } catch (err) {
+                    // Continue gracefully if offline
+                }
+            }
+            return results;
+        }
+
+        // Built-in intelligent math & quadratic equation solver
+        function trySolveMathQuery(query) {
+            const quadMatch = query.replace(/\s+/g, '').match(/([+-]?\d*)x\^2([+-]\d*)x([+-]\d+)=0/i);
+            if (quadMatch) {
+                const a = quadMatch[1] === '' || quadMatch[1] === '+' ? 1 : (quadMatch[1] === '-' ? -1 : parseFloat(quadMatch[1]));
+                const b = quadMatch[2] === '' || quadMatch[2] === '+' ? 1 : (quadMatch[2] === '-' ? -1 : parseFloat(quadMatch[2]));
+                const c = parseFloat(quadMatch[3]);
+                const delta = b * b - 4 * a * c;
+                let rootsText = '';
+                if (delta > 0) {
+                    const x1 = ((-b + Math.sqrt(delta)) / (2 * a)).toFixed(4).replace(/\.?0+$/, '');
+                    const x2 = ((-b - Math.sqrt(delta)) / (2 * a)).toFixed(4).replace(/\.?0+$/, '');
+                    rootsText = `因為判別式 Δ > 0，方程有兩個相異實根：\nx₁ = ${x1}，x₂ = ${x2}`;
+                } else if (delta === 0) {
+                    const x = (-b / (2 * a)).toFixed(4).replace(/\.?0+$/, '');
+                    rootsText = `因為判別式 Δ = 0，方程有一個重根：\nx = ${x}`;
+                } else {
+                    rootsText = `因為判別式 Δ < 0，此方程在實數範圍內無實根（判別式為負數）。`;
+                }
+                return `【智慧二次方程逐步求解】\n題目：${a}x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '- ' + Math.abs(c)} = 0\n\n` +
+                       `步驟 1（確認係數）：a = ${a}，b = ${b}，c = ${c}\n` +
+                       `步驟 2（計算判別式）：Δ = b² - 4ac = (${b})² - 4(${a})(${c}) = ${delta}\n` +
+                       `步驟 3（代入求根公式 x = [-b ± √Δ] / 2a）：\n${rootsText}`;
+            }
+
+            const exprCandidates = query.match(/[\d\.\+\-\*\/\(\)\s]{3,}/g);
+            if (exprCandidates) {
+                for (const rawExpr of exprCandidates) {
+                    const expr = rawExpr.trim();
+                    if (/[+\-*/]/.test(expr) && /^[\d\.\+\-\*\/\(\)\s]+$/.test(expr)) {
+                        try {
+                            const val = Function('"use strict"; return (' + expr + ')')();
+                            if (typeof val === 'number' && isFinite(val)) {
+                                return `【即時數學運算結果】\n算式：${expr}\n計算答案：${Number(val.toFixed(6))}`;
+                            }
+                        } catch (e) {}
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Optional real Gemini API call when user configures their API key
+        async function callGeminiWithSearchContext(userQuery, searchResults) {
+            const contextStr = searchResults.length > 0
+                ? searchResults.map((s, i) => `[資料${i+1}: ${s.title}] ${s.extract}`).join('\n')
+                : '無外部檢索資料，請直接運用你的學科專業知識回答。';
+
+            const modePrompt = {
+                feynman: '請採用「費曼學習法」：先用生活化白話比喻講清核心直覺，再列出考試高頻重點，最後給一個自我檢驗小問題。',
+                step: '請採用「逐步解題與邏輯拆解模式」：分步驟條列推導過程、關鍵公式與常見易錯陷阱。',
+                socratic: '請採用「蘇格拉底啟發式教學」：不要直接把所有答案一次說死，先給出關鍵線索與檢索事實，再提出 1–2 個引導問題讓學生思考。'
+            }[state.tutorMode];
+
+            const systemInstruction = `你是 Scholarly Study Hub 的專業 AI 學科導師。學生目前就讀學制：${state.profile.system}，年級：${state.profile.grade}，主修科目：${state.profile.subjects}，目標成績：${state.profile.target}。${modePrompt}\n\n以下是即時檢索到的參考資料：\n${contextStr}`;
+
+            const contents = tutorConversation.slice(-6).map(m => ({
+                role: m.role === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+            contents.push({ role: 'user', parts: [{ text: userQuery }] });
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemInstruction }] },
+                    contents
+                })
+            });
+            if (!res.ok) throw new Error('Gemini API error');
+            const data = await res.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        async function sendTutorMessage() {
+            const input = document.getElementById('tutor-input');
+            const q = input.value.trim();
+            if (!q) return;
+
+            appendUserBubble(q);
+            input.value = '';
+            appendTypingIndicator();
+
+            const isFollowUp = /^(那|這樣|所以|為什麼|舉個例子|再詳細|出題|考考我|繼續|還有嗎|怎麼算)/.test(q) && lastSearchTopic;
+            const searchQuery = isFollowUp ? `${lastSearchTopic} ${q}` : q;
+
+            let searchResults = [];
+            if (state.webSearchEnabled) {
+                searchResults = await searchAcademicKnowledge(searchQuery);
+                if (searchResults.length > 0) {
+                    lastSearchTopic = searchResults[0].title;
+                }
+            }
+
+            let replyText = '';
+            let topicTitle = searchResults[0]?.title || extractSearchKeywords(q);
+            let summaryForCard = searchResults[0]?.extract || '';
+            let followUps = [];
+
+            // 1. If user configured a Gemini API key, use full LLM + search grounding
+            if (state.geminiApiKey) {
+                try {
+                    replyText = await callGeminiWithSearchContext(q, searchResults);
+                    if (!summaryForCard) summaryForCard = replyText.slice(0, 220);
+                } catch (err) {
+                    replyText = '⚠️ Gemini API 連線失敗（請檢查金鑰是否正確或額度），已自動切換回內建即時檢索與推理引擎為你解答：\n\n';
+                }
+            }
+
+            // 2. Smart built-in reasoning + live search synthesis (works 100% out-of-the-box with zero API key!)
+            if (!replyText || replyText.startsWith('⚠️')) {
+                const mathSolution = trySolveMathQuery(q);
+                const modeLabel = {
+                    feynman: '【費曼白話解析】',
+                    step: '【逐步拆解導學】',
+                    socratic: '【蘇格拉底互動提問】'
+                }[state.tutorMode];
+
+                if (mathSolution) {
+                    replyText += mathSolution;
+                    topicTitle = '數學求解筆記';
+                    summaryForCard = mathSolution;
+                    followUps = ['請用費曼學習法解釋這題背後的原理', '再出一題類似的練習題考考我'];
+                } else if (searchResults.length > 0) {
+                    const primary = searchResults[0];
+                    const secondary = searchResults[1];
+
+                    if (state.tutorMode === 'feynman') {
+                        replyText += `${modeLabel} 關於「${primary.title}」（已結合線上權威百科檢索）：\n\n` +
+                            `📖 核心定義與事實：\n${primary.extract}\n\n` +
+                            `💡 費曼白話理解法（套用至你的 ${state.profile.system} 學習）：\n` +
+                            `你可以把「${primary.title}」想像成一個因果運作系統：先抓住它的「核心輸入條件 → 變化機制 → 最終結果」，試著合上螢幕用 30 秒講給同學聽，講得順就代表真正懂了！` +
+                            (secondary ? `\n\n🔗 延伸關聯概念「${secondary.title}」：\n${secondary.extract.slice(0, 140)}...` : '');
+                    } else if (state.tutorMode === 'step') {
+                        replyText += `${modeLabel} 針對「${primary.title}」的考點拆解：\n\n` +
+                            `第 1 步（掌握標準定義）：\n${primary.extract}\n\n` +
+                            `第 2 步（${state.profile.system} 考試作答關鍵字）：\n作答解釋題時，務必寫出定義中的核心機制與專有名詞，避免只寫表面現象。\n\n` +
+                            `第 3 步（主動回憶鞏固）：\n建議直接點擊下方「一鍵製成主動回憶記憶卡」，把這個概念存入你的專屬複習牌組！`;
+                    } else {
+                        replyText += `${modeLabel} 我們一起來思考「${primary.title}」：\n\n` +
+                            `根據檢索資料，它的基礎背景是：\n「${primary.extract.slice(0, 180)}...」\n\n` +
+                            `🤔 思考引導問題：\n1. 如果要把「${primary.title}」的核心原理應用在現實生活或考試情境中，最關鍵的條件是什麼？\n2. 你覺得它和哪一個已學過的章節概念最容易混淆？`;
+                    }
+
+                    followUps = [
+                        `舉一個「${primary.title}」的實際應用或考試例子`,
+                        `針對「${primary.title}」出一題隨堂測驗考考我`
+                    ];
+                } else if (q.includes('時間表') || q.includes('計畫') || q.includes('2 週')) {
+                    replyText += `${modeLabel} 專為你的「${state.profile.system}（${state.profile.grade}）」量身規劃的衝刺時間表：\n\n` +
+                        `• 第 1–5 天（高權重單元掃盲）：優先複習佔分最重的 ${state.profile.subjects} 核心章節，每天整理 10 張主動回憶記憶卡。\n` +
+                        `• 第 6–10 天（計時實戰演練）：切換到本網站「深度專注計時」設定 90 分鐘模擬考環境，嚴格限時完成近 3 年 Past Paper。\n` +
+                        `• 第 11–14 天（錯題精準修復）：只重做先前做錯的題目，並用「學制成績計算機」確認各科分數是否達到 ${state.profile.target}。`;
+                    followUps = ['幫我列出每日 2 小時讀書時段分配', '如何有效整理數學／理科錯題本？'];
+                } else {
+                    const contextNote = lastSearchTopic ? `（延續我們剛才討論的「${lastSearchTopic}」）` : '';
+                    replyText += `${modeLabel} 收到你的提問「${q}」${contextNote}：\n\n` +
+                        `1. 若你想查詢特定專有名詞、歷史事件、科學定律或經濟學概念，請直接輸入該關鍵詞（例如：「光合作用」、「機會成本」、「DNA 複製」），我會立刻為你檢索線上權威百科資料並附上來源連結！\n` +
+                        `2. 若你在做數學計算或二次方程，也可以直接輸入算式（如 2x^2 - 5x + 2 = 0），我會幫你逐步推導解答。`;
+                    followUps = ['搜尋「機會成本」的定義與例子', '搜尋「細胞呼吸作用」重點'];
+                }
+            }
+
+            removeTypingIndicator();
+            tutorConversation.push({ role: 'user', text: q });
+            tutorConversation.push({ role: 'ai', text: replyText });
+
+            appendRichAiMessage({
+                text: replyText,
+                sources: searchResults,
+                topicTitle,
+                summaryForCard,
+                canSaveCard: summaryForCard.length > 20,
+                followUps
+            });
+
+            addXP(8);
+            playBeep(700, 0.08);
+        }
+
+        // ==================== FLASHCARDS & QUIZ ====================
+        function getFilteredCards() {
+            if (activeSubjectFilter === 'ALL') return state.flashcards;
+            return state.flashcards.filter(c => c.subject === activeSubjectFilter);
+        }
+
+        function updateSubjectFilterOptions() {
+            const sel = document.getElementById('fc-filter-select');
+            if (!sel) return;
+            const subjects = [...new Set(state.flashcards.map(c => c.subject))];
+            sel.innerHTML = `<option value="ALL">全部科目 (${state.flashcards.length})</option>` +
+                subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            sel.value = subjects.includes(activeSubjectFilter) ? activeSubjectFilter : 'ALL';
+            activeSubjectFilter = sel.value;
+        }
+
+        function filterFlashcards(subj) {
+            activeSubjectFilter = subj;
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const deck = getFilteredCards();
+            const masteredCount = state.flashcards.filter(c => c.mastered).length;
+            document.getElementById('dash-mastered').textContent = `${masteredCount} / ${state.flashcards.length}`;
+
+            if (!deck.length) {
+                document.getElementById('card-counter').textContent = 'Card 0 / 0';
+                document.getElementById('card-content').textContent = '此篩選分類尚無記憶卡';
+                return;
+            }
+            if (currentCardIndex >= deck.length) currentCardIndex = 0;
+            const card = deck[currentCardIndex];
+
+            document.getElementById('card-counter').textContent = `Card ${currentCardIndex + 1} / ${deck.length}`;
+            document.getElementById('card-subject-tag').textContent = card.subject;
+            document.getElementById('card-side-label').textContent = isCardFlipped ? 'ANSWER (點擊翻回題目)' : 'QUESTION (點擊或按空白鍵翻看答案)';
+            document.getElementById('card-content').textContent = isCardFlipped ? card.a : card.q;
+            document.getElementById('master-btn-text').textContent = card.mastered ? '已掌握 ✓ (點擊取消)' : '標記為已掌握 (+20 Pts)';
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            const box = document.getElementById('flashcard-box');
+            box.classList.remove('card-flip-anim');
+            void box.offsetWidth;
+            box.classList.add('card-flip-anim');
+            renderFlashcard();
+            playBeep(620, 0.06);
+        }
+
+        function nextCard() {
+            const deck = getFilteredCards();
+            if (!deck.length) return;
+            currentCardIndex = (currentCardIndex + 1) % deck.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            const deck = getFilteredCards();
+            if (!deck.length) return;
+            currentCardIndex = (currentCardIndex - 1 + deck.length) % deck.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function toggleMasteredCard() {
+            const deck = getFilteredCards();
+            const card = deck[currentCardIndex];
+            if (!card) return;
+            card.mastered = !card.mastered;
+            if (card.mastered) {
+                addXP(20);
+                showToast('已掌握此記憶卡！+20 Pts');
+                playBeep(880, 0.12);
+            }
+            saveState();
+            renderFlashcard();
+        }
+
+        function addFlashcard() {
+            const subject = document.getElementById('fc-subject').value.trim() || 'General';
+            const q = document.getElementById('fc-q').value.trim();
+            const a = document.getElementById('fc-a').value.trim();
+            if (!q || !a) {
+                showToast('請完整填寫記憶卡正面與背面內容');
+                return;
+            }
+            state.flashcards.push({ id: Date.now(), subject, q, a, mastered: false });
+            document.getElementById('fc-q').value = '';
+            document.getElementById('fc-a').value = '';
+            activeSubjectFilter = 'ALL';
+            updateSubjectFilterOptions();
+            currentCardIndex = state.flashcards.length - 1;
+            isCardFlipped = false;
+            saveState();
+            renderFlashcard();
+            generateQuiz();
+            showToast('已新增記憶卡至牌組！');
+        }
+
+        function generateQuiz() {
+            const qEl = document.getElementById('quiz-question');
+            const optEl = document.getElementById('quiz-options');
+            if (state.flashcards.length < 2) {
+                qEl.textContent = '請至少建立 2 張記憶卡以啟用隨堂測驗';
+                optEl.innerHTML = '';
+                return;
+            }
+            const target = state.flashcards[Math.floor(Math.random() * state.flashcards.length)];
+            const others = state.flashcards.filter(c => c.id !== target.id).map(c => c.a);
+            const choices = [target.a, ...others.slice(0, 2)].sort(() => Math.random() - 0.5);
+
+            qEl.textContent = `Q: ${target.q}`;
+            optEl.innerHTML = '';
+            choices.forEach(choiceText => {
+                const isCorrect = choiceText === target.a;
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt w-full text-left px-3 py-2 rounded-xl text-xs bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 hover:opacity-85 transition';
+                btn.textContent = choiceText;
+                btn.onclick = () => {
+                    document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                    if (isCorrect) {
+                        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                        addXP(15);
+                        showToast('答對了！+15 Pts');
+                        playBeep(880, 0.12);
+                    } else {
+                        btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                        showToast('答錯囉，點「換一題」再試一次！');
+                        playBeep(300, 0.15);
+                    }
+                };
+                optEl.appendChild(btn);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (activeTabId !== 'flashcards') return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+            if (e.code === 'ArrowRight') nextCard();
+            if (e.code === 'ArrowLeft') prevCard();
+        });
+
+        // ==================== GRADE CALCULATOR ====================
+        function pctToLevel(pct) {
+            if (pct >= 90) return '5** / A*';
+            if (pct >= 85) return '5* / A';
+            if (pct >= 78) return '5 / A-';
+            if (pct >= 70) return '4 / B';
+            if (pct >= 60) return '3 / C';
+            return '2 / D';
+        }
+
+        function renderGradeRows() {
+            const container = document.getElementById('grade-rows');
+            container.innerHTML = state.gradeItems.map((item, idx) => `
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <input type="text" value="${escapeHtml(item.name)}" onchange="updateGradeItem(${idx}, 'name', this.value)" class="col-span-5 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs">
+                    <input type="number" value="${item.score}" min="0" max="100" oninput="updateGradeItem(${idx}, 'score', this.value)" class="col-span-3 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs text-center" placeholder="分數">
+                    <input type="number" value="${item.weight}" min="0" max="100" oninput="updateGradeItem(${idx}, 'weight', this.value)" class="col-span-3 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs text-center" placeholder="權重%">
+                    <button onclick="removeGradeItem(${idx})" class="col-span-1 text-slate-400 hover:text-rose-500 flex justify-center">×</button>
+                </div>
+            `).join('');
+            calculateWeightedGrade();
+        }
+
+        function updateGradeItem(idx, field, val) {
+            if (field === 'name') state.gradeItems[idx].name = val;
+            else state.gradeItems[idx][field] = Math.max(0, parseFloat(val) || 0);
+            saveState();
+            calculateWeightedGrade();
+        }
+
+        function addGradeRow() {
+            state.gradeItems.push({ id: Date.now(), name: '新增考核', score: 85, weight: 10 });
+            saveState();
+            renderGradeRows();
+        }
+
+        function removeGradeItem(idx) {
+            if (state.gradeItems.length <= 1) return;
+            state.gradeItems.splice(idx, 1);
+            saveState();
+            renderGradeRows();
+        }
+
+        function calculateWeightedGrade() {
+            let totalWeighted = 0;
+            let totalWeight = 0;
+            state.gradeItems.forEach(item => {
+                totalWeighted += (item.score || 0) * (item.weight || 0);
+                totalWeight += (item.weight || 0);
+            });
+            const avg = totalWeight > 0 ? (totalWeighted / totalWeight) : 0;
+            const formatted = `${avg.toFixed(1)}% (${pctToLevel(avg)})`;
+            document.getElementById('weighted-result').textContent = formatted;
+            document.getElementById('dash-grade').textContent = formatted;
+
+            const target = parseFloat(document.getElementById('target-final-score').value) || 90;
+            const lastItem = state.gradeItems[state.gradeItems.length - 1];
+            const prevScore = totalWeighted - (lastItem ? lastItem.score * lastItem.weight : 0);
+
+            if (lastItem && lastItem.weight > 0) {
+                const needed = ((target * totalWeight) - prevScore) / lastItem.weight;
+                document.getElementById('final-needed-msg').textContent =
+                    needed <= 100
+                        ? `💡 若要達成總分 ${target}%，最後一項「${lastItem.name}」至少需要拿到 ${Math.max(0, needed).toFixed(1)} 分。`
+                        : `⚠️ 即使最後一項拿 100 分，總分最高為 ${((prevScore + 100 * lastItem.weight) / totalWeight).toFixed(1)}%，建議同時拉高平時測驗表現。`;
+            }
+        }
+
+        function renderCourseRows() {
+            const container = document.getElementById('course-rows');
+            container.innerHTML = state.courses.map((c, idx) => `
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <input type="text" value="${escapeHtml(c.name)}" onchange="updateCourse(${idx}, 'name', this.value)" class="col-span-6 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs">
+                    <input type="number" value="${c.pct}" min="0" max="100" oninput="updateCourse(${idx}, 'pct', this.value)" class="col-span-3 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs text-center" placeholder="百分制">
+                    <input type="number" value="${c.credits}" min="0" max="20" oninput="updateCourse(${idx}, 'credits', this.value)" class="col-span-2 px-2.5 py-2 rounded-xl bg-surface-100 dark:bg-surface-800 border border-slate-300 dark:border-slate-700 text-xs text-center" placeholder="學分">
+                    <button onclick="removeCourse(${idx})" class="col-span-1 text-slate-400 hover:text-rose-500 flex justify-center">×</button>
+                </div>
+            `).join('');
+            calculateGPA();
+        }
+
+        function updateCourse(idx, field, val) {
+            if (field === 'name') state.courses[idx].name = val;
+            else state.courses[idx][field] = Math.max(0, parseFloat(val) || 0);
+            saveState();
+            calculateGPA();
+        }
+
+        function addCourseRow() {
+            state.courses.push({ id: Date.now(), name: 'New Subject', pct: 85, credits: 3 });
+            saveState();
+            renderCourseRows();
+        }
+
+        function removeCourse(idx) {
+            if (state.courses.length <= 1) return;
+            state.courses.splice(idx, 1);
+            saveState();
+            renderCourseRows();
+        }
+
+        function pctToGpaPoint(pct) {
+            if (pct >= 90) return 4.0;
+            if (pct >= 85) return 3.85;
+            if (pct >= 80) return 3.7;
+            if (pct >= 75) return 3.3;
+            if (pct >= 70) return 3.0;
+            if (pct >= 65) return 2.5;
+            if (pct >= 60) return 2.0;
+            return 1.0;
+        }
+
+        function calculateGPA() {
+            let pts = 0;
+            let creds = 0;
+            state.courses.forEach(c => {
+                const cr = Math.max(0, c.credits || 0);
+                pts += pctToGpaPoint(c.pct || 0) * cr;
+                creds += cr;
+            });
+            const gpa = creds > 0 ? (pts / creds).toFixed(2) : '0.00';
+            document.getElementById('gpa-result').textContent = gpa;
+        }
+
+        // ==================== FOCUS TIMER ====================
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = formatted;
+            document.title = isTimerRunning ? `(${formatted}) Scholarly Study Hub` : 'Scholarly Study Hub | 跨學制智慧學習與成績提升平台';
+
+            const pct = totalTimerSeconds > 0 ? Math.max(0, (timerSeconds / totalTimerSeconds) * 100) : 0;
+            const bar = document.getElementById('timer-progress-bar');
+            if (bar) bar.style.width = `${pct}%`;
+        }
+
+        function setTimerMinutes(mins) {
+            if (isTimerRunning) toggleTimer();
+            const safeMins = Math.min(240, Math.max(1, parseInt(mins) || 25));
+            document.getElementById('custom-minutes-input').value = safeMins;
+            totalTimerSeconds = safeMins * 60;
+            timerSeconds = safeMins * 60;
+            updateTimerDisplay();
+        }
+
+        function applyCustomTimer() {
+            const input = document.getElementById('custom-minutes-input');
+            const safeMins = Math.min(240, Math.max(1, parseInt(input.value) || 25));
+            input.value = safeMins;
+            setTimerMinutes(safeMins);
+            showToast(`已設定專注時間為 ${safeMins} 分鐘`);
+        }
+
+        function toggleTimer() {
+            const btnText = document.getElementById('timer-btn-text');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btnText.textContent = '繼續專注';
+                updateTimerDisplay();
+            } else {
+                isTimerRunning = true;
+                btnText.textContent = '暫停計時';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btnText.textContent = '開始專注';
+                        state.sessionsCompleted++;
+                        document.getElementById('dash-sessions').textContent = state.sessionsCompleted;
+                        addXP(30);
+                        playBeep(880, 0.4);
+                        showToast('🎉 完成深度專注時段！獲得 +30 Pts');
+                        saveState();
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            const mins = Math.min(240, Math.max(1, parseInt(document.getElementById('custom-minutes-input').value) || 25));
+            setTimerMinutes(mins);
+            document.getElementById('timer-btn-text').textContent = '開始專注';
+        }
+
+        // ==================== UTILS & INIT ====================
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function updateUI() {
+            document.getElementById('study-xp').textContent = `${state.xp} Pts`;
+            document.getElementById('dash-sessions').textContent = state.sessionsCompleted;
+            document.getElementById('banner-profile-summary').textContent =
+                `${state.profile.system} • ${state.profile.grade} • ${state.profile.subjects}`;
+            document.getElementById('dash-system-tag').textContent = `${state.profile.system} 評分標準`;
+            document.getElementById('dash-target-grade').textContent = state.profile.target;
+            document.getElementById('dash-target-subject').textContent = `重點：${state.profile.subjects}`;
+            document.getElementById('lang-select').value = state.lang;
+            const wsToggle = document.getElementById('web-search-toggle');
+            if (wsToggle) wsToggle.checked = state.webSearchEnabled !== false;
+            updateAiEngineBadge();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyThemeColor(state.themeColor);
+            applyDarkMode();
+            changeLanguage(state.lang);
+            updateUI();
+            renderTasks();
+            updateSubjectFilterOptions();
+            renderFlashcard();
+            generateQuiz();
+            renderGradeRows();
+            renderCourseRows();
+            updateTimerDisplay();
+            appendRichAiMessage({
+                text: `你好！我是升級後的 AI 智慧學科導師 🌐
+
+我現在具備：
+1. 即時線上百科與文獻檢索：輸入任何學科名詞（如「光合作用」、「機會成本」、「相對論」），自動抓取權威資料並附上可點擊來源。
+2. 智慧數學求解：輸入算式或二次方程（如 3x^2 - 12x + 9 = 0），自動逐步推導。
+3. 多輪記憶追問與一鍵製卡：針對剛查到的概念繼續追問，或一鍵轉存成主動回憶記憶卡！`,
+                sources: [],
+                canSaveCard: false,
+                followUps: [
+                    '請幫我搜尋並整理「光合作用（Photosynthesis）」的重點',
+                    '解方程並計算：3x^2 - 12x + 9 = 0'
+                ]
+            });
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
